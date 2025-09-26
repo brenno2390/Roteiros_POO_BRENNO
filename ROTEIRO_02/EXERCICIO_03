@@ -1,0 +1,47 @@
+
+class Elevador
+{
+    private int andarAtual;
+    private int totalAndares;
+    
+    public int AndarAtual
+    {
+        get { return andarAtual; }
+        private set 
+        { 
+            if (value < 0)
+            {
+                andarAtual = 0;
+            }
+            else if (value > totalAndares)
+            {
+                andarAtual = totalAndares;
+            }
+            else
+            {
+                andarAtual = value;
+            }
+        }
+    }
+    
+    public int TotalAndares
+    {
+        get { return totalAndares; }
+    }
+    
+    public Elevador(int totalAndares)
+    {
+        this.totalAndares = totalAndares;
+        this.andarAtual = 0;
+    }
+    
+    public void Subir()
+    {
+        AndarAtual = andarAtual + 1;
+    }
+    
+    public void Descer()
+    {
+        AndarAtual = andarAtual - 1;
+    }
+}
